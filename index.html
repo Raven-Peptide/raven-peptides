@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raven Peptides | Premium Research Peptides</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f8f9fa; color: #333; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #1a3c6e, #2c5aa0); color: white; padding: 4rem 1rem; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+        h1, h2, h3 { color: #1a3c6e; }
+        .calculator { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin: 2rem 0; }
+        input, select, button { padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; width: 100%; font-size: 1rem; }
+        button { background: #2c5aa0; color: white; font-weight: bold; cursor: pointer; }
+        button:hover { background: #1a3c6e; }
+        .result { font-size: 1.2em; font-weight: bold; color: #2c5aa0; margin-top: 1rem; padding: 1rem; background: #f0f7ff; border-radius: 8px; }
+        .peptide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+        .peptide-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .peptide-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; }
+        .disclaimer { background: #fff3cd; padding: 1.5rem; border-radius: 8px; font-size: 0.95em; margin: 2rem 0; border-left: 5px solid #ffc107; }
+        .instructions { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin: 2rem 0; }
+        footer { background: #1a3c6e; color: white; text-align: center; padding: 2.5rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Raven Peptides</h1>
+    <p>High-Purity Research Peptides • Third-Party Tested</p>
+    <img src="https://picsum.photos/id/1015/1200/300" alt="Lab Research Setting" style="max-width:100%; border-radius:12px; margin-top:1rem;">
+</header>
+
+<div class="container">
+
+    <div class="disclaimer">
+        <strong>⚠️ Important Research Disclaimer:</strong> All products are strictly for laboratory and research use only. Not for human consumption. The information provided is for educational and reference purposes only. Always consult qualified research professionals and follow all safety protocols.
+    </div>
+
+    <!-- Dosing Calculator -->
+    <section class="calculator">
+        <h2>Peptide Dosing & Reconstitution Calculator</h2>
+        <label>Peptide Amount in Vial (mg):</label>
+        <input type="number" id="mg" value="5" step="0.1">
+
+        <label>Bacteriostatic Water Added (ml):</label>
+        <input type="number" id="ml" value="2" step="0.1">
+
+        <label>Desired Dose:</label>
+        <div style="display:flex; gap:10px;">
+            <input type="number" id="dose" value="250" step="10" style="flex:1;">
+            <select id="doseUnit" style="width:auto; flex:0 0 100px;">
+                <option value="mcg">mcg</option>
+                <option value="mg">mg</option>
+            </select>
+        </div>
+
+        <button onclick="calculateDose()">Calculate Injection</button>
+        <div id="calcResult" class="result"></div>
+    </section>
+
+    <!-- Subcutaneous Injection Instructions -->
+    <section class="instructions">
+        <h2>Subcutaneous Injection Instructions</h2>
+        <p><strong>Common sites for subcutaneous (subQ) injections:</strong></p>
+        <ul>
+            <li>Abdomen (at least 2 inches away from belly button)</li>
+            <li>Thighs (front or outer side)</li>
+            <li>Upper arms (back of arm)</li>
+            <li>Lower back / love handles</li>
+        </ul>
+        <p><strong>How to perform subQ injection (research technique):</strong></p>
+        <ol>
+            <li>Clean the injection site with alcohol swab.</li>
+            <li>Pinch a fold of skin between thumb and forefinger.</li>
+            <li>Insert needle at 45-90° angle.</li>
+            <li>Inject slowly, then withdraw needle and apply gentle pressure.</li>
+            <li>Rotate injection sites to avoid irritation.</li>
+        </ol>
+        <p><strong>Always use sterile technique and proper lab safety equipment.</strong></p>
+    </section>
+
+    <h2>20 Most Popular Research Peptides</h2>
+    <div class="peptide-grid" id="peptideGrid"></div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Raven Peptides • Burleson, Texas • For Research Use Only</p>
+    <p>Lab-tested • High purity • Scientific excellence</p>
+</footer>
+
+<script>
+    // All 20 peptides with vial/bottle style images
+    const peptides = [
+        { name: "BPC-157", img: "https://picsum.photos/id/866/600/400", focus: "Tissue repair, gut health, anti-inflammatory", protocol: "250-500 mcg daily subcutaneous, split 1-2x/day, 4-8 weeks" },
+        { name: "TB-500 (Thymosin Beta-4)", img: "https://picsum.photos/id/870/600/400", focus: "Wound healing, muscle recovery, flexibility", protocol: "Loading: 2-5 mg 2x/week subcutaneous; Maintenance: 2-5 mg/week" },
+        { name: "Retatrutide", img: "https://picsum.photos/id/133/600/400", focus: "Triple agonist for weight management & metabolism", protocol: "Start 1-2 mg weekly subcutaneous, titrate up to 8-12 mg" },
+        { name: "Glow 70 Stack", img: "https://picsum.photos/id/1015/600/400", focus: "Advanced skin regeneration, collagen boost, anti-aging glow", protocol: "1-2 mg daily subcutaneous (70% GHK-Cu blend), 4-8 weeks" },
+        { name: "CJC-1295 + Ipamorelin", img: "https://picsum.photos/id/180/600/400", focus: "Growth hormone release, recovery", protocol: "100-300 mcg each nightly subcutaneous" },
+        { name: "Semaglutide", img: "https://picsum.photos/id/201/600/400", focus: "Appetite regulation, metabolic health", protocol: "Titrate 0.25 mg weekly subcutaneous up to 2.4+ mg" },
+        { name: "Tirzepatide", img: "https://picsum.photos/id/251/600/400", focus: "Dual agonist for weight & glucose control", protocol: "Start 2.5 mg weekly subcutaneous, titrate to 10-15 mg" },
+        { name: "Sermorelin", img: "https://picsum.photos/id/312/600/400", focus: "GH stimulation, anti-aging", protocol: "200-500 mcg nightly subcutaneous" },
+        { name: "AOD-9604", img: "https://picsum.photos/id/433/600/400", focus: "Fat metabolism", protocol: "250-500 mcg daily subcutaneous" },
+        { name: "Melanotan II", img: "https://picsum.photos/id/669/600/400", focus: "Tanning, appetite suppression", protocol: "0.5-1 mg initial subcutaneous, then maintenance" },
+        { name: "Thymosin Alpha-1", img: "https://picsum.photos/id/866/600/400", focus: "Immune system modulation", protocol: "1.6 mg 2-3x/week subcutaneous" },
+        { name: "PT-141 (Bremelanotide)", img: "https://picsum.photos/id/870/600/400", focus: "Libido & sexual function research", protocol: "0.5-2 mg as needed subcutaneous" },
+        { name: "Selank", img: "https://picsum.photos/id/133/600/400", focus: "Anxiety, cognitive support", protocol: "200-600 mcg daily subcutaneous" },
+        { name: "Semax", img: "https://picsum.photos/id/180/600/400", focus: "Neuroprotection, focus", protocol: "200-600 mcg daily subcutaneous" },
+        { name: "Epitalon", img: "https://picsum.photos/id/201/600/400", focus: "Telomere support, longevity", protocol: "5-10 mg daily subcutaneous for short cycles" },
+        { name: "MOTS-c", img: "https://picsum.photos/id/251/600/400", focus: "Mitochondrial function & metabolism", protocol: "5-10 mg 2-3x/week subcutaneous" },
+        { name: "Tesamorelin", img: "https://picsum.photos/id/312/600/400", focus: "Visceral fat reduction", protocol: "1-2 mg nightly subcutaneous" },
+        { name: "IGF-1 LR3", img: "https://picsum.photos/id/433/600/400", focus: "Muscle growth research", protocol: "20-50 mcg post-workout subcutaneous" },
+        { name: "Kisspeptin-10", img: "https://picsum.photos/id/669/600/400", focus: "Hormone regulation", protocol: "100-200 mcg subcutaneous as researched" },
+        { name: "5-Amino-1MQ", img: "https://picsum.photos/id/866/600/400", focus: "Metabolic enhancement, fat loss", protocol: "50-100 mg oral daily" }
+    ];
+
+    // Render peptides
+    const grid = document.getElementById('peptideGrid');
+    peptides.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'peptide-card';
+        card.innerHTML = `
+            <img src="${p.img}" alt="${p.name} vial">
+            <h3>${p.name}</h3>
+            <p><strong>Research Focus:</strong> ${p.focus}</p>
+            <p><strong>Common Research Protocol:</strong> ${p.protocol}</p>
+        `;
+        grid.appendChild(card);
+    });
+
+    // Calculator
+    function calculateDose() {
+        const mg = parseFloat(document.getElementById('mg').value);
+        const ml = parseFloat(document.getElementById('ml').value);
+        let desiredDoseMcg = parseFloat(document.getElementById('dose').value);
+        const unit = document.getElementById('doseUnit').value;
+
+        if (!mg || !ml || !desiredDoseMcg) {
+            document.getElementById('calcResult').innerHTML = "Please fill in all fields correctly.";
+            return;
+        }
+
+        if (unit === "mg") {
+            desiredDoseMcg *= 1000;
+        }
+
+        const concMgMl = mg / ml;
+        const concMcgMl = concMgMl * 1000;
+        const volumeMl = desiredDoseMcg / concMcgMl;
+        const units = Math.round(volumeMl * 100);
+
+        document.getElementById('calcResult').innerHTML = `
+            <strong>Concentration:</strong> ${concMgMl.toFixed(2)} mg/ml<br>
+            <strong>Volume to inject:</strong> ${volumeMl.toFixed(3)} ml<br>
+            <strong>≈ ${units} units</strong> on U-100 insulin syringe<br>
+            <small>Double-check math and use sterile technique.</small>
+        `;
+    }
+</script>
+
+</body>
+</html>
